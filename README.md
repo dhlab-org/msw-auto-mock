@@ -10,65 +10,25 @@ OpenAPI 스펙을 기반으로 MSW(Mock Service Worker) 핸들러를 자동으�
 - 🛠 커스텀 컨트롤러를 통한 응답 커스터마이징 (controllers 타입 추론 지원)
 - 🔄 다양한 응답 타입 지원 (JSON, Event Stream 등)
 
-## 📦 설치 방법
+## 📦 Quick Start
 
-npm registry에 배포 전이므로, portal 방식으로 link합니다.
-
-### 1️⃣ 프로젝트 구조 설정
-
-먼저 `my-project`와 `msw-auto-mock`을 같은 최상위 디렉토리에 위치시킵니다:
-
-```
-/workspace
-├── my-project/    # 구현 프로젝트
-└── msw-auto-mock/ # 라이브러리
-```
-
-### 2️⃣ `msw-auto-mock` 설정
-
-`msw-auto-mock` 디렉토리에서:
+### 1️⃣ 패키지 설치
 
 ```bash
-cd msw-auto-mock
-pnpm install
-pnpm build
+yarn add -D @dhlab/msw-auto-mock
 ```
 
-### 3️⃣ `my-project` 설정
+### 2️⃣ 내 프로젝트에 mock-generator 스크립트 추가
 
-`my-project` 디렉토리에서:
-
-1. `package.json`에 다음 설정을 추가:
-
-```json
-{
-  "scripts": {
-    "generate-msw-mock": "tsx src/app/mocks/mock-generator.ts"
-  },
-  "devDependencies": {
-    "@dhlab/msw-auto-mock": "^0.31.0"
-  },
-  "resolutions": {
-    "@dhlab/msw-auto-mock": "portal:../msw-auto-mock"
-  }
-}
-```
-
-2. 의존성 설치:
-
-```bash
-cd my-project
-yarn
-```
-
-### 4️⃣ `my-project`에 mock-generator 스크립트 추가
-
-`my-project/src/app/mocks/mock-generator.ts` 파일을 생성:
+`my-project/scripts/mock-generator.ts` 파일을 생성:
 
 ```ts
 import { type TOptions, generateMocks } from '@dhlab/msw-auto-mock';
 import type { TControllers } from './__types__/index';
 import { controllers } from './controllers/index';
+
+const require = createRequire(import.meta.url);
+const { generateMocks } = require('@dhlab/msw-auto-mock/node');
 
 async function autoGenerateMocks() {
   try {

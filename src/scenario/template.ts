@@ -7,7 +7,7 @@ class ScenarioTemplate implements TemplateContract {
     return `import type { TScenarioConfig } from './__types__/scenarios/scenarios.type';
 
 /**
- * MSW 시나리오 설정
+ * MSW 시나리오 설정: 시나리오 추가 후 generate-msw를 실행해주세요!
  * 
  * 두 가지 시나리오 타입을 지원합니다:
  * 
