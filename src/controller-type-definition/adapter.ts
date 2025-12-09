@@ -13,6 +13,11 @@ type AdapterContract = {
 class ControllerTypeAdapter implements AdapterContract {
   constructor(private readonly operation: TOperation) {}
 
+  #sanitizeTypeName(typeName: string): string {
+    // 대괄호와 기타 특수문자를 제거하고 유효한 TypeScript 타입명으로 변환
+    return typeName.replace(/[\[\]<>]/g, '');
+  }
+
   get pathParamsType(): string {
     const pathParamsTypeContents = match(this.operation.parameters)
       .with(
@@ -36,7 +41,7 @@ class ControllerTypeAdapter implements AdapterContract {
     return match(this.operation.request)
       .with(
         { content: { 'application/json': { schema: { $ref: P.string } } } },
-        r => `${r.content['application/json'].schema.$ref.split('/').at(-1)}Dto`,
+        r => `${this.#sanitizeTypeName(r.content['application/json'].schema.$ref.split('/').at(-1) || '')}Dto`,
       )
       .otherwise(() => null);
   }
@@ -46,11 +51,11 @@ class ControllerTypeAdapter implements AdapterContract {
       match(responses)
         .with(
           { 'application/json': { title: P.string, properties: P.nonNullable } },
-          r => `${r['application/json'].title}Dto`,
+          r => `${this.#sanitizeTypeName(r['application/json'].title)}Dto`,
         )
         .with(
           { 'application/json': { title: P.string, type: 'array', items: { title: P.string } } },
-          r => `${r['application/json'].items.title}Dto`,
+          r => `${this.#sanitizeTypeName(r['application/json'].items.title)}Dto`,
         )
         // @TODO 추후 다른 타입도 지원해야 함
         .otherwise(() => null)
@@ -61,11 +66,11 @@ class ControllerTypeAdapter implements AdapterContract {
     return match(responses)
       .with(
         { 'application/json': { title: P.string, properties: P.nonNullable } },
-        r => `${r['application/json'].title}Dto`,
+        r => `${this.#sanitizeTypeName(r['application/json'].title)}Dto`,
       )
       .with(
         { 'application/json': { title: P.string, type: 'array', items: { title: P.string } } },
-        r => `${r['application/json'].items.title}Dto[]`,
+        r => `${this.#sanitizeTypeName(r['application/json'].items.title)}Dto[]`,
       )
       .with({ 'application/json': { type: 'object', properties: P.nonNullable } }, r =>
         this.#generateInlineType(r['application/json']),
@@ -80,7 +85,7 @@ class ControllerTypeAdapter implements AdapterContract {
 
   #generateInlineType(schema: unknown): string {
     if (isMatching({ title: P.string }, schema)) {
-      return `${schema.title}Dto`;
+      return `${this.#sanitizeTypeName(schema.title)}Dto`;
     }
 
     if (isMatching({ properties: P.nonNullable }, schema)) return 'object';
@@ -97,12 +102,12 @@ class ControllerTypeAdapter implements AdapterContract {
 
   #getPropertyType(property: unknown): string {
     if (isMatching({ title: P.string }, property)) {
-      return `${property.title}Dto`;
+      return `${this.#sanitizeTypeName(property.title)}Dto`;
     }
 
     if (isMatching({ type: 'array', items: P.any }, property)) {
       if (isMatching({ title: P.string }, property.items)) {
-        return `${property.items.title}Dto[]`;
+        return `${this.#sanitizeTypeName(property.items.title)}Dto[]`;
       }
       if (isMatching({ type: P.string }, property.items)) {
         return `${this.#getPropertyType(property.items)}[]`;
