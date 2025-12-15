@@ -1,5 +1,8 @@
 # 🎯 msw-auto-mock
 
+> **⚠️ DEPRECATED**: 이 라이브러리는 더 이상 관리되지 않습니다.
+> 대신 [@jjades/msw-auto-mock](https://www.npmjs.com/package/@jjades/msw-auto-mock) 라이브러리를 사용해주세요.
+
 OpenAPI 스펙을 기반으로 MSW(Mock Service Worker) 핸들러를 자동으로 생성해주는 라이브러리입니다.
 
 ## ✨ 주요 기능
