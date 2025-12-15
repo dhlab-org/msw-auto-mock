@@ -1,6 +1,6 @@
 {
-  "name": "@dhlab/msw-auto-mock",
-  "version": "0.1.3",
+  "name": "@jjades/msw-auto-mock",
+  "version": "0.1.4",
   "description": "Generate random mock data from OpenAPI descriptions for msw.",
   "type": "module",
   "main": "dist/index.cjs",
@@ -26,7 +26,7 @@
     "changeset": "changeset",
     "release": "changeset publish"
   },
-  "author": "dhlab-fe",
+  "author": "zjades",
   "license": "MIT",
   "dependencies": {
     "@apidevtools/swagger-parser": "10.1.0",
@@ -54,12 +54,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dhlab-org/msw-auto-mock.git"
+    "url": "https://github.com/4jades/msw-auto-mock.git"
   },
   "bugs": {
-    "url": "https://github.com/dhlab-org/msw-auto-mock/issues"
+    "url": "https://github.com/4jades/msw-auto-mock/issues"
   },
-  "homepage": "https://github.com/dhlab-org/msw-auto-mock",
+  "homepage": "https://github.com/4jades/msw-auto-mock",
   "files": ["dist"],
   "keywords": ["msw", "mock", "service-worker", "openapi"],
   "publishConfig": {
