@@ -1,4 +1,5 @@
 import { match } from 'ts-pattern';
+import { camelCase } from 'es-toolkit';
 import type { TRequestGroup } from './adapter';
 import type { TApiRecorderData, THTTPRest, THTTPStream } from './api-recorder.types';
 
@@ -43,7 +44,7 @@ class OverrideHandlerTemplate implements TemplateContract {
   }
 
   #scenarioName(scenarioId: string): string {
-    return scenarioId.replace(/[^a-zA-Z0-9]/g, '');
+    return camelCase(scenarioId);
   }
 
   #handler(method: string, url: string, groupData: TApiRecorderData[]): string {
